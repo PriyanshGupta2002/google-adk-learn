@@ -3,11 +3,15 @@
 Set USER_ID to delete one user's memories, or None to delete everything.
 """
 
+from dotenv import load_dotenv
 import agentplatform
 
-PROJECT = "adk-memory-project"
-LOCATION = "us-central1"
-MEMORY_BANK_ID = "8881425295005974528"
+load_dotenv("memory_agent/.env")
+import os
+
+PROJECT = os.environ["GOOGLE_CLOUD_PROJECT"]
+LOCATION = os.environ["GOOGLE_CLOUD_LOCATION"]
+MEMORY_BANK_ID = os.environ["MEMORY_BANK_ID"]
 
 USER_ID = None  # e.g. "user" or "nitish"; None = every user
 
